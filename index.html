@@ -3,16 +3,57 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My App</title>
+  <title>Study Planner</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main>
-    <h1>My App</h1>
-    <p class="tagline">Built at the Computhink AI Coding Camp.</p>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">My school week</p>
+        <h1>Study Planner</h1>
+      </div>
+      <div class="progress-card" aria-label="Study progress">
+        <strong id="progressCount">0%</strong>
+        <span>complete</span>
+      </div>
+    </header>
 
-    <!-- Your app goes here. Build it one Must at a time with Copilot. -->
+    <section class="add-task card" aria-labelledby="addTaskHeading">
+      <h2 id="addTaskHeading">Add a study task</h2>
+      <form id="taskForm">
+        <div class="form-row">
+          <label>
+            Subject
+            <input id="subject" name="subject" type="text" maxlength="30" placeholder="Maths" required>
+          </label>
+          <label>
+            Task
+            <input id="taskTitle" name="taskTitle" type="text" maxlength="80" placeholder="Revision practice" required>
+          </label>
+        </div>
+        <div class="form-row">
+          <label>
+            Date
+            <input id="taskDate" name="taskDate" type="date" required>
+          </label>
+          <label>
+            Time <span class="optional">(optional)</span>
+            <input id="taskTime" name="taskTime" type="time">
+          </label>
+        </div>
+        <button class="primary-button" type="submit">Add task</button>
+      </form>
+    </section>
+
+    <section class="task-section" aria-labelledby="tasksHeading">
+      <div class="section-heading">
+        <h2 id="tasksHeading">My tasks</h2>
+        <button id="clearFinished" class="text-button" type="button">Clear finished</button>
+      </div>
+      <div id="taskList" class="task-list"></div>
+    </section>
   </main>
 
   <script src="script.js"></script>
